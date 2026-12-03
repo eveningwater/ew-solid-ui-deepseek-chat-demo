@@ -6,6 +6,11 @@
 
 A replica of the official DeepSeek Chat Demo built with **Vite + TypeScript + SolidJS**. Layout, data flow, and protocols specific to chat are implemented in the business layer, while all generic capabilities — buttons, icons, modals, dropdowns, inputs, Markdown, toasts, and the cross-module state container — come from **ew-solid-ui 0.0.9**.
 
+## Live demo
+
+- Custom domain: <https://ds-chat.eveningwater.com>
+- GitHub Pages: <https://eveningwater.github.io/ew-solid-ui-deepseek-chat-demo/>
+
 ## Features
 
 - Streaming replies, deep thinking, web search, continue generating, regenerate, edit prompt

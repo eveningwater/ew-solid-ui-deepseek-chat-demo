@@ -98,6 +98,18 @@ export const Sider = (props: { mobile?: boolean }) => {
         <Button
           variant="plain"
           class={styles.settings}
+          href="https://github.com/eveningwater/ew-solid-ui-deepseek-chat-demo"
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          <span class={styles.settingsIcon}>
+            <Icon name="github" size={16} />
+          </span>
+          <span class={styles.settingsLabel}>{t('githubRepository')}</span>
+        </Button>
+        <Button
+          variant="plain"
+          class={styles.settings}
           onClick={() => openSettings('general')}
         >
           <span class={styles.settingsIcon}>

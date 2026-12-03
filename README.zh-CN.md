@@ -6,6 +6,11 @@
 
 用 **Vite + TypeScript + SolidJS** 复刻 DeepSeek 官方 Chat Demo。聊天场景特有的布局、数据流与协议由业务层实现，按钮、图标、弹窗、下拉框、输入框、Markdown、Toast 与跨模块状态容器等通用能力全部来自 **ew-solid-ui 0.0.9**。
 
+## 在线体验
+
+- 自定义域名：<https://ds-chat.eveningwater.com>
+- GitHub Pages：<https://eveningwater.github.io/ew-solid-ui-deepseek-chat-demo/>
+
 ## 特性
 
 - 流式回复、深度思考、联网搜索、继续生成、重新生成、编辑提问
