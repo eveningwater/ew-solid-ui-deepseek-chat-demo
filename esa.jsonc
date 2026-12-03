@@ -1,0 +1,10 @@
+{
+  // ESA Pages 读取本文件后，会覆盖控制台里的同名构建配置
+  "name": "ew-solid-ui-deepseek-chat-demo",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm build",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
+  }
+}
