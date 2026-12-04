@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Button, Icon, Tooltip } from 'ew-solid-ui'
+import { Button, Icon, Spin, Tooltip } from 'ew-solid-ui'
 import { Show } from 'solid-js'
 import { useTranslate } from '../../i18n/index'
 import { describeReply } from '../../services/chat/describe'
@@ -68,11 +68,7 @@ export const AssistantMessage = (props: {
         />
       </Show>
       <Show when={waiting()}>
-        <div class={styles.waiting}>
-          <span class={styles.waitingDot} />
-          <span class={styles.waitingDot} />
-          <span class={styles.waitingDot} />
-        </div>
+        <Spin variant="dots" class={styles.waiting} />
       </Show>
       <Show when={notice()?.presentation === 'response'}>
         <Markdown
