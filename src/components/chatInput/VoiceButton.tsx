@@ -1,7 +1,7 @@
 import { Button, Icon, Tooltip } from 'ew-solid-ui'
 import { Show } from 'solid-js'
 import { useTranslate } from '../../i18n/index'
-import type { VoiceInputStatus } from './useVoiceInput'
+import type { VoiceInputStatus } from 'ew-solid-ui/headless'
 import styles from './VoiceButton.module.css'
 
 /**

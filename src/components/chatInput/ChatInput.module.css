@@ -172,19 +172,19 @@
   display: block;
   width: 100%;
   min-width: 0;
+}
 
-  :global(.ew-field__control),
-  :global(.ew-field__control:focus-within) {
-    display: block;
-    height: auto;
-    min-height: 0;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    overflow: visible;
-  }
+.fieldControl,
+.fieldControl:focus-within {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .textarea {

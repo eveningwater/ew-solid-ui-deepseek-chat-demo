@@ -313,31 +313,6 @@ body {
   --ew-chat-sender-bg: var(--dsw-alias-bg-base);
   --ew-chat-sender-border: var(--dsw-alias-border-l2);
   --ew-chat-sender-focus: var(--dsw-alias-border-l3);
-
-  /* 组件库内部使用的 ew-color-picker 变量在 :root 上按默认主题求值，
-   * 这里在 body 上重新指向当前主题，深浅色与品牌色才能真正生效。 */
-  --ewcp-color-primary: var(--ew-accent);
-  --ewcp-color-primary-hover: var(--ew-accent-strong);
-  --ewcp-color-danger: var(--ew-danger);
-  --ewcp-color-success: var(--ew-ok);
-  --ewcp-color-warning: var(--ew-warn);
-  --ewcp-color-info: var(--ew-muted);
-  --ewcp-color-text: var(--ew-ink);
-  --ewcp-color-text-secondary: var(--ew-ink-soft);
-  --ewcp-color-text-tertiary: var(--ew-muted);
-  --ewcp-color-text-disabled: var(--ew-muted);
-  --ewcp-color-border: var(--ew-line-strong);
-  --ewcp-color-border-light: var(--ew-line);
-  --ewcp-color-border-hover: var(--ew-line-strong);
-  --ewcp-color-border-focus: var(--ew-accent);
-  --ewcp-color-bg: var(--ew-card);
-  --ewcp-color-bg-secondary: var(--ew-fill);
-  --ewcp-color-bg-hover: var(--ew-fill);
-  --ewcp-color-bg-disabled: var(--ew-fill);
-  --ewcp-radius-sm: var(--ew-radius-sm);
-  --ewcp-radius-md: var(--ew-radius-md);
-  --ewcp-radius-lg: var(--ew-radius-lg);
-  --ewcp-shadow-popper: var(--ew-shadow-lg);
 }
 
 /* ---------- 弹窗外观对齐 demo ---------- */

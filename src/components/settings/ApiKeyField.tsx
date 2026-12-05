@@ -56,6 +56,7 @@ export const ApiKeyField = (props: { editor: ApiKeyEditor }) => {
         >
           <div ref={fieldRef} class={styles.apiKeyInput}>
             <PasswordField
+              controlClass={styles.fieldControl}
               value={props.editor.form.value()}
               placeholder={t('apiKeyPlaceholder')}
               autocomplete="off"

@@ -94,15 +94,15 @@
   :global(.ew-field) {
     gap: 0;
   }
+}
 
-  :global(.ew-field__control),
-  :global(.ew-field__control:focus-within) {
-    height: auto;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
+.fieldControl,
+.fieldControl:focus-within {
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .textarea {

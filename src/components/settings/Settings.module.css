@@ -376,6 +376,15 @@
   user-select: none;
 }
 
+.fieldControl,
+.fieldControl:focus-within {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .apiKeyInput {
   gap: 12px;
   padding: 0 14px;
@@ -391,15 +400,6 @@
     flex: 1;
     min-width: 0;
     gap: 0;
-  }
-
-  :global(.ew-field__control),
-  :global(.ew-field__control:focus-within) {
-    height: 100%;
-    border: none;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
   }
 
   :global(.ew-field__input),

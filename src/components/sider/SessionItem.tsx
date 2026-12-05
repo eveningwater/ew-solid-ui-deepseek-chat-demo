@@ -44,6 +44,7 @@ export const SessionItem = (props: {
         <div ref={editorRef}>
           <InputField
             class={styles.renameField}
+            controlClass={styles.fieldControl}
             inputClass={styles.renameInput}
             value={renameValue()}
             onFocus={(event) => (event.target as HTMLInputElement).select()}

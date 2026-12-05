@@ -2,7 +2,8 @@ import clsx from 'clsx'
 import { Button, Icon, TextareaField, Tooltip } from 'ew-solid-ui'
 import { Show, createEffect, onCleanup, onMount } from 'solid-js'
 import { useIsMobile } from '../../app/viewport'
-import { useTranslate } from '../../i18n/index'
+import { useTranslate, type TranslationMessage } from '../../i18n/index'
+import { transcribe } from '../../services/api/speech'
 import { ACCEPT, onUploadNotice, uploads } from '../../services/attachments'
 import {
   addDraftFiles,
@@ -17,15 +18,36 @@ import {
 import { sendMessage, stopReply, useChatStore } from '../../services/chat/store'
 import { setSearch, setThinking, useSettings } from '../../services/settings'
 import { stopReadAloud } from '../../services/speech/readAloud'
+import { startRecording } from '../../services/speech/recorder'
 import { showToast } from '../../utils/toast'
 import { ensureApiKey } from '../settings/settingsDialogState'
+import {
+  useFileDrop,
+  useVoiceInput,
+  type VoiceInputErrorReason,
+} from 'ew-solid-ui/headless'
 import { DraftAttachments } from './DraftAttachments'
-import { useFileDrop } from 'ew-solid-ui/headless'
 import { DragMask } from './DragMask'
 import { Spectrum } from './Spectrum'
-import { useVoiceInput } from './useVoiceInput'
 import { VoiceButton } from './VoiceButton'
 import styles from './ChatInput.module.css'
+
+/** 语音失败的提示文案：按原因区分权限、设备、空结果与通用失败 */
+const describeVoiceError = (reason: VoiceInputErrorReason): TranslationMessage => {
+  if (reason === 'permission') {
+    return { key: 'voiceInputPermissionDenied' }
+  }
+  if (reason === 'device') {
+    return { key: 'voiceInputNoDevice' }
+  }
+  if (reason === 'empty' || reason === 'no-audio') {
+    return { key: 'voiceInputEmpty' }
+  }
+  if (reason === 'insecure') {
+    return { key: 'voiceInputRequiresHttps' }
+  }
+  return { key: 'voiceInputFailed' }
+}
 
 /** 输入框：自适应高度的文本框 + 文件 + 深度思考与智能搜索开关 + 语音输入 + 发送 / 停止 */
 export const ChatInput = (props: { sessionId: string | null }) => (
@@ -98,16 +120,26 @@ const Input = (props: { sessionId: string | null }) => {
   drop.setHandler(acceptFiles)
 
   /** 转写结果插入到光标处，并把光标移到插入内容之后 */
-  const voice = useVoiceInput((transcript) => {
-    const element = textarea()
-    const current = getDraft(props.sessionId).text
-    const start = element?.selectionStart ?? current.length
-    const end = element?.selectionEnd ?? current.length
-    setText(current.slice(0, start) + transcript + current.slice(end))
-    requestAnimationFrame(() => {
-      element?.focus({ preventScroll: true })
-      element?.setSelectionRange(start + transcript.length, start + transcript.length)
-    })
+  const voice = useVoiceInput({
+    recorder: () => startRecording(() => {}),
+    transcribe: (audio, { signal }) =>
+      transcribe(useSettings.getState().apiKey ?? '', audio, signal),
+    onText: (transcript) => {
+      const element = textarea()
+      const current = getDraft(props.sessionId).text
+      const start = element?.selectionStart ?? current.length
+      const end = element?.selectionEnd ?? current.length
+      setText(current.slice(0, start) + transcript + current.slice(end))
+      requestAnimationFrame(() => {
+        if (!element) {
+          return
+        }
+        element.focus({ preventScroll: true })
+        element.setSelectionRange(start + transcript.length, start + transcript.length)
+      })
+    },
+    onLimit: () => showToast({ key: 'voiceInputLimitReached' }),
+    onError: (error) => showToast(describeVoiceError(error.reason)),
   })
 
   const cancelVoice = voice.cancel
@@ -200,6 +232,7 @@ const Input = (props: { sessionId: string | null }) => {
         <TextareaField
           ref={(el) => (textareaEl = el)}
           class={styles.textareaField}
+          controlClass={styles.fieldControl}
           inputClass={clsx(
             styles.textarea,
             recording() && isMobile() && styles.textareaHidden

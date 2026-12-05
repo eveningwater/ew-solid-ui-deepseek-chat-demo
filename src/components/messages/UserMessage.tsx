@@ -81,6 +81,7 @@ export const UserMessage = (props: {
             <TextareaField
               ref={(el) => (editorEl = el)}
               class={styles.textareaField}
+              controlClass={styles.fieldControl}
               inputClass={styles.textarea}
               aria-label={t('editMessage')}
               rows={1}
