@@ -20,7 +20,8 @@ import { stopReadAloud } from '../../services/speech/readAloud'
 import { showToast } from '../../utils/toast'
 import { ensureApiKey } from '../settings/settingsDialogState'
 import { DraftAttachments } from './DraftAttachments'
-import { DragMask, useFileDrop } from './DragMask'
+import { useFileDrop } from 'ew-solid-ui/headless'
+import { DragMask } from './DragMask'
 import { Spectrum } from './Spectrum'
 import { useVoiceInput } from './useVoiceInput'
 import { VoiceButton } from './VoiceButton'
@@ -50,10 +51,10 @@ const Input = (props: { sessionId: string | null }) => {
   const isMobile = useIsMobile()
   const search = () => useSettings.state.search
   let fileInputRef: HTMLInputElement | undefined
-  let fieldRef: HTMLDivElement | undefined
+  let textareaEl: HTMLTextAreaElement | undefined
   let togglesRef: HTMLDivElement | undefined
 
-  const textarea = () => fieldRef?.querySelector('textarea') ?? undefined
+  const textarea = () => textareaEl
 
   createEffect(() => {
     // 语言变化后重新测量
@@ -93,7 +94,7 @@ const Input = (props: { sessionId: string | null }) => {
       removeDraftAttachment(props.sessionId, id)
     }
   }
-  const drop = useFileDrop(acceptFiles)
+  const drop = useFileDrop({ onDrop: acceptFiles })
   drop.setHandler(acceptFiles)
 
   /** 转写结果插入到光标处，并把光标移到插入内容之后 */
@@ -195,8 +196,9 @@ const Input = (props: { sessionId: string | null }) => {
       }}
     >
       <DraftAttachments items={attachments()} onRetry={retryFile} onRemove={removeFile} />
-      <div ref={fieldRef} class={styles.textareaWrapper}>
+      <div class={styles.textareaWrapper}>
         <TextareaField
+          ref={(el) => (textareaEl = el)}
           class={styles.textareaField}
           inputClass={clsx(
             styles.textarea,

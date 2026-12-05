@@ -4,7 +4,7 @@
 
 [中文](README.zh-CN.md) · [English](README.md)
 
-用 **Vite + TypeScript + SolidJS** 复刻 DeepSeek 官方 Chat Demo。聊天场景特有的布局、数据流与协议由业务层实现，按钮、图标、弹窗、下拉框、输入框、Markdown、Toast 与跨模块状态容器等通用能力全部来自 **ew-solid-ui 0.0.10**。
+用 **Vite + TypeScript + SolidJS** 复刻 DeepSeek 官方 Chat Demo。聊天场景特有的布局、数据流与协议由业务层实现，按钮、图标、弹窗、下拉框、输入框、Markdown、Toast 与跨模块状态容器等通用能力全部来自 **ew-solid-ui 0.0.11**。
 
 ## 在线体验
 
@@ -27,7 +27,7 @@
 | --- | --- |
 | 构建 / 语言 | Vite 6 + TypeScript 5.7 |
 | 框架 | SolidJS 1.9（细粒度响应式，无虚拟 DOM） |
-| 组件库 | ew-solid-ui 0.0.10 |
+| 组件库 | ew-solid-ui 0.0.11 |
 | 状态 | `createMemoryStore`（`ew-solid-ui/headless`） |
 | 本地存储 | IndexedDB（会话/附件）+ localStorage（设置） |
 | 流式协议 | 手写 SSE 解析器 |

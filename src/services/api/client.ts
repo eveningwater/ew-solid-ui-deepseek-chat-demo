@@ -1,7 +1,7 @@
 import { translate, type TranslationMessage } from '../../i18n/index'
 import { resizeUploadImage } from '../../utils/resizeUploadImage'
 import { readMessageEvent } from './parseEvent'
-import { readServerSentEvents } from './sse'
+import { readServerSentEvents } from 'ew-solid-ui'
 import type {
   ApiErrorBody,
   CreateMessageRequest,

@@ -4,7 +4,7 @@
 
 [English](README.md) · [中文](README.zh-CN.md)
 
-A replica of the official DeepSeek Chat Demo built with **Vite + TypeScript + SolidJS**. Layout, data flow, and protocols specific to chat are implemented in the business layer, while all generic capabilities — buttons, icons, modals, dropdowns, inputs, Markdown, toasts, and the cross-module state container — come from **ew-solid-ui 0.0.10**.
+A replica of the official DeepSeek Chat Demo built with **Vite + TypeScript + SolidJS**. Layout, data flow, and protocols specific to chat are implemented in the business layer, while all generic capabilities — buttons, icons, modals, dropdowns, inputs, Markdown, toasts, and the cross-module state container — come from **ew-solid-ui 0.0.11**.
 
 ## Live demo
 
@@ -27,7 +27,7 @@ A replica of the official DeepSeek Chat Demo built with **Vite + TypeScript + So
 | --- | --- |
 | Build / language | Vite 6 + TypeScript 5.7 |
 | Framework | SolidJS 1.9 (fine-grained reactivity, no virtual DOM) |
-| Component library | ew-solid-ui 0.0.10 |
+| Component library | ew-solid-ui 0.0.11 |
 | State | `createMemoryStore` (`ew-solid-ui/headless`) |
 | Local storage | IndexedDB (sessions/attachments) + localStorage (settings) |
 | Streaming protocol | Hand-written SSE parser |

@@ -1,10 +1,11 @@
 import { Button, Icon, Tooltip } from 'ew-solid-ui'
 import { Show, createSignal } from 'solid-js'
 import { useTranslate } from '../../i18n/index'
+import { useFileView } from 'ew-solid-ui/headless'
 import { uploads } from '../../services/attachments'
+import { loadFile } from '../../services/chat/db'
 import type { FileAttachment } from '../../services/chat/types'
 import { FileCard } from '../files/FileCard'
-import { useFileView } from '../files/useFileView'
 import styles from './MessageFile.module.css'
 
 /** 历史或失效附件的补传状态：只在还没有 serverId 时显示 */
@@ -29,10 +30,10 @@ export const MessageFile = (props: {
   onRetry: (() => void) | null
 }) => {
   const t = useTranslate()
-  const view = useFileView(
-    () => props.file.id,
-    () => props.file.name
-  )
+  const view = useFileView(() => props.file.id, {
+    name: () => props.file.name,
+    resolver: ({ source }) => (typeof source === 'string' ? loadFile(source) : source),
+  })
   const [failedUrl, setFailedUrl] = createSignal<string | null>(null)
   const uploadState = useUploadState(() => props.file)
   const upload = () => uploadState()

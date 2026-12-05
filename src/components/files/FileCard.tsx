@@ -2,7 +2,7 @@ import { Button, Icon } from 'ew-solid-ui'
 import { Show } from 'solid-js'
 import { useTranslate } from '../../i18n/index'
 import { formatSize, getExtension } from '../../services/attachments'
-import type { FileLink } from './useFileView'
+import type { FileViewLink } from 'ew-solid-ui/headless'
 import { FileIcon } from './FileIcon'
 import styles from './FileCard.module.css'
 
@@ -18,7 +18,7 @@ export const FileCard = (props: {
   error?: string
   onRetry?: () => void
   onRemove?: () => void
-  link?: FileLink
+  link?: FileViewLink
 }) => {
   const t = useTranslate()
   const status = () => props.status ?? 'done'

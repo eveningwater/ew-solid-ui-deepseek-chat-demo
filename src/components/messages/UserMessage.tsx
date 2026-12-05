@@ -31,14 +31,14 @@ export const UserMessage = (props: {
   const [editing, setEditing] = createSignal(false)
   const [draft, setDraft] = createSignal(props.message.content)
   const isMobile = useIsMobile()
-  let editorRef: HTMLDivElement | undefined
+  let editorEl: HTMLTextAreaElement | undefined
 
   const canSend = () => !props.busy && (draft().trim() !== '' || props.message.files.length > 0)
 
   createEffect(
     on(editing, (value) => {
       if (value) {
-        requestAnimationFrame(() => editorRef?.querySelector('textarea')?.focus())
+        requestAnimationFrame(() => editorEl?.focus())
       }
     })
   )
@@ -77,8 +77,9 @@ export const UserMessage = (props: {
       <Show
         when={!editing()}
         fallback={
-          <div class={styles.editor} ref={editorRef}>
+          <div class={styles.editor}>
             <TextareaField
+              ref={(el) => (editorEl = el)}
               class={styles.textareaField}
               inputClass={styles.textarea}
               aria-label={t('editMessage')}

@@ -7,7 +7,7 @@ import { useScrollToBottom } from '../messages/scrollContext'
 import { CodeBlock } from './CodeBlock'
 import { ImageAsLink, Link } from './Link'
 import { InlineMath, MathBlock } from './MathFormula'
-import { useThrottleMarkdownRender } from './useThrottleMarkdownRender'
+import { useThrottleMarkdownRender } from 'ew-solid-ui/headless'
 import './markdown.css'
 import './highlight.css'
 

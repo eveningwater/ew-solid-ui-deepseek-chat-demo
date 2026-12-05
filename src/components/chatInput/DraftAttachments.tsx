@@ -4,7 +4,7 @@ import { useTranslate } from '../../i18n/index'
 import { uploads, type UploadTask } from '../../services/attachments'
 import type { DraftAttachment } from '../../services/chat/drafts'
 import { FileCard } from '../files/FileCard'
-import { useFileView } from '../files/useFileView'
+import { useFileView } from 'ew-solid-ui/headless'
 import styles from './ChatInput.module.css'
 
 const UPLOADING: UploadTask = { status: 'uploading' }
@@ -37,10 +37,9 @@ const AttachmentItem = (props: {
   onRemove: () => void
 }) => {
   const t = useTranslate()
-  const view = useFileView(
-    () => props.item.file,
-    () => props.item.file.name
-  )
+  const view = useFileView(() => props.item.file, {
+    name: () => props.item.file.name,
+  })
   const task = () => uploads().tasks[props.item.id] ?? UPLOADING
   const error = () => {
     const current = task()
